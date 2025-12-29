@@ -1,0 +1,203 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>BONNE ANNÉE 2026</title>
+    <style>
+        body {
+            margin: 0;
+            overflow: hidden;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            min-height: 100vh;
+            background: linear-gradient(135deg, #f47d06d6, #ef0e0ead);
+            font-family: Cambria, Cochin, Georgia, Times, 'Times New Roman', serif;
+        }
+
+        .card {
+            background: whitesmoke;
+            border-radius: 20px;
+            padding: 30px;
+            width: 90%;
+            max-width: 500px;
+            text-align: center;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.3);
+            position: relative;
+            z-index: 10;
+        }
+
+        h1 {
+            margin: 0;
+            color: #000;
+            font-size: 2.5rem;
+        }
+
+        p {
+            color: #020522;
+            font-size: 1.1rem;
+            margin: 20px 0;
+            min-height: 100px;
+        }
+
+        button {
+            padding: 12px 24px;
+            border: none;
+            background: #2a2727;
+            color: white;
+            font-size: 1rem;
+            border-radius: 10px;
+            cursor: pointer;
+            transition: background 0.3s;
+        }
+
+        button:hover {
+            background: #d31b1b;
+        }
+
+        /* Cœurs flottants */
+        .heart {
+            position: absolute;
+            width: 20px;
+            height: 20px;
+            background: rgb(239, 127, 202);
+            transform: rotate(-45deg);
+            animation: float 6s infinite ease-in-out;
+            pointer-events: none;
+        }
+
+        .heart::before, .heart::after {
+            content: "";
+            position: absolute;
+            width: 20px;
+            height: 20px;
+            background: rgb(255, 227, 126);
+            border-radius: 50%;
+        }
+
+        .heart::before {
+            top: -10px;
+            left: 0;
+        }
+
+        .heart::after {
+            top: 0;
+            left: 10px;
+        }
+
+        @keyframes float {
+            0% { transform: translateY(100vh) rotate(-45deg); opacity: 0; }
+            10% { opacity: 1; }
+            90% { opacity: 1; }
+            100% { transform: translateY(-100px) rotate(-45deg); opacity: 0; }
+        }
+
+        /* Sparkles (étincelles) */
+        .sparkle {
+            position: fixed;
+            width: 8px;
+            height: 8px;
+            background: #fff;
+            border-radius: 50%;
+            pointer-events: none;
+            animation: sparkle 4s linear infinite;
+        }
+
+        @keyframes sparkle {
+            0% { transform: translateY(-100px); opacity: 0; }
+            10% { opacity: 1; }
+            90% { opacity: 1; }
+            100% { transform: translateY(100vh); opacity: 0; }
+        }
+    </style>
+</head>
+<body>
+    <div class="card">
+        <h1>BONNE ANNÉE 2026 🎉✨</h1>
+        <p id="message"></p>
+        <button onclick="playMusic()">🎵 Jouer / Pauser la musique</button>
+
+        <!-- Musique de fond -->
+        <audio id="music" src="c:\Users\LENOVO\Downloads\holiday-new-year-347831.mp3"> </audio>
+            <source src="https://cdn.pixabay.com/audio/2024/12/17/audio_3b0b3b3b3b.mp3" type="audio/mpeg">
+            <!-- Exemple alternatif : https://pixabay.com/music/search/happy%20new%20year/ -->
+        </audio>
+
+        <!-- Sons de feux d'artifice (plusieurs pour variété) -->
+        <audio id="firework1" preload="auto"><source src="https://cdn.pixabay.com/download/audio/2022/03/24/audio_4e0f0b0e0b.mp3?filename=fireworks-1-143927.mp3" type="audio/mpeg"></audio>
+        <audio id="firework2" preload="auto"><source src="https://cdn.pixabay.com/download/audio/2022/03/24/audio_5f5e5e5e5e.mp3?filename=fireworks-explosion-143928.mp3" type="audio/mpeg"></audio>
+        <audio id="firework3" preload="auto"><source src="https://cdn.pixabay.com/download/audio/2023/08/18/audio_9a9a9a9a9a.mp3?filename=firework-boom-143929.mp3" type="audio/mpeg"></audio>
+        <audio id="firework4" preload="auto"><source src="https://cdn.freesound.org/previews/276/276086_5123854-lq.mp3" type="audio/mpeg"></audio>
+    </div>
+
+    <script>
+        // Message dactylographié
+        const msg = "Que cette nouvelle année vous apporte santé, joie et prospérité. Que chaque jour soit une occasion de sourire, de réaliser vos rêves et de partager des moments précieux avec ceux que vous aimez. En 2026, que la lumière des feux d’artifice illumine votre chemin vers le bonheur et le succès. ✨";
+        let i = 0;
+        function typemsg() {
+            if (i < msg.length) {
+                document.getElementById("message").innerHTML += msg.charAt(i);
+                i++;
+                setTimeout(typemsg, 50);
+            }
+        }
+        typemsg();
+
+        // Musique principale
+        function playMusic() {
+            const music = document.getElementById("music");
+            if (music.paused) {
+                music.play();
+            } else {
+                music.pause();
+            }
+        }
+
+        // Bruits aléatoires de feux d'artifice
+        const fireworkSounds = [
+            document.getElementById('firework1'),
+            document.getElementById('firework2'),
+            document.getElementById('firework3'),
+            document.getElementById('firework4')
+        ];
+
+        function playRandomFirework() {
+            const sound = fireworkSounds[Math.floor(Math.random() * fireworkSounds.length)];
+            sound.currentTime = 0;
+            sound.volume = 0.4; // Volume modéré
+            sound.play().catch(() => {}); // Ignore erreurs si audio non débloqué
+        }
+
+        // Déclenche un bruit toutes les 4 à 12 secondes
+        setInterval(playRandomFirework, Math.random() * 8000 + 4000);
+
+        // Débloque l'audio au premier clic sur la page
+        document.body.addEventListener('click', function unlockAudio() {
+            playRandomFirework();
+            document.body.removeEventListener('click', unlockAudio);
+        }, { once: true });
+
+        // Création des cœurs flottants
+        for (let j = 0; j < 20; j++) {
+            const heart = document.createElement("div");
+            heart.classList.add("heart");
+            heart.style.left = Math.random() * 100 + "%";
+            heart.style.animationDelay = Math.random() * 6 + "s";
+            heart.style.animationDuration = (5 + Math.random() * 4) + "s";
+            document.body.appendChild(heart);
+        }
+
+        // Création des sparkles
+        for (let k = 0; k < 60; k++) {
+            const sparkle = document.createElement("div");
+            sparkle.classList.add("sparkle");
+            sparkle.style.left = Math.random() * 100 + "%";
+            sparkle.style.animationDelay = Math.random() * 4 + "s";
+            sparkle.style.animationDuration = (3 + Math.random() * 3) + "s";
+            sparkle.style.background = ["#fff", "#ffeb3b", "#ff4081", "#64ffda"][Math.floor(Math.random() * 4)];
+            document.body.appendChild(sparkle);
+        }
+    </script>
+</body>
+</html>
